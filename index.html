@@ -24,7 +24,7 @@
    LAYOUT hero copy + reel side by side on desktop; on phone: headline, reel, buttons */
 :root{
   color-scheme:dark;
-  --cream:#E6D7A8; --peach:#E89A6B; --rust:#C9441E; --green:#0F3B2E; --black:#0B0F14; --wa:#25D366;
+  --cream:#E6D7A8; --peach:#E89A6B; --rust:#C9441E; --green:#0F3B2E; --black:#0B0F14; --ig:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF);
   --glass:rgba(18,24,32,.62); --line:rgba(230,215,168,.16);
   --display:'Anton',Impact,sans-serif; --body:'DM Sans',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
   --pad:max(5vw,18px); --r:28px;
@@ -62,7 +62,7 @@ h2.display{font-size:clamp(44px,7vw,96px)}
 @keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 .btn.ghost{background:rgba(230,215,168,.07);box-shadow:inset 0 0 0 1.5px rgba(230,215,168,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .btn.ghost:hover{background:rgba(230,215,168,.14)}
-.btn.wa{background:var(--wa);color:#06210f}
+.btn.ig{background:var(--ig);color:#fff}
 .btn svg{width:20px;height:20px;flex:none}
 .cta-stack{display:grid;gap:12px;max-width:440px}
 .cta-stack .btn{width:100%}
@@ -215,13 +215,15 @@ nav .btn{min-height:44px;padding:10px 20px;font-size:15px}
 .base span{display:block;font-weight:700;font-size:16px;color:var(--peach);margin-top:2px}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:26px var(--pad) 100px;border-top:1px solid var(--line);font-size:14px;opacity:.7}
 
-/* FLOATING WHATSAPP */
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;
-  box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+/* FLOATING INSTAGRAM DM */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--ig);color:#fff;
+  box-shadow:0 12px 30px -8px rgba(221,42,123,.7);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .fab:hover{transform:scale(1.08)}
-.fab svg{width:32px;height:32px}
-.fab::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:ping 2.6s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.fab svg{width:30px;height:30px}
+.toast{position:fixed;left:50%;bottom:96px;z-index:90;transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:999px;background:#0B0F14;box-shadow:0 10px 30px -8px #000,inset 0 0 0 1px var(--line);font-size:15px;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(221,42,123,.6);animation:ping 2.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 16px rgba(221,42,123,0)}100%{box-shadow:0 0 0 0 rgba(221,42,123,0)}}
 
 /* POPUP */
 .pop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(5,8,11,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
@@ -257,7 +259,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.93-4.65-4.11-.14-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34l.52.01c.17.01.39-.06.61.47.24.55.79 1.89.86 2.03.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.11.59-.07.16-.18.68-.8.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></symbol>
+  <symbol id="dm" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" d="M21.5 2.5 2.5 9.6l7.4 3.1 3.1 7.4 8.5-17.6ZM9.9 12.7l5.2-5.2"/></symbol>
   <symbol id="za" viewBox="0 0 90 60"><rect width="90" height="30" fill="#E03C31"/><rect y="30" width="90" height="30" fill="#001489"/><path d="M0 0 45 30 0 60M45 30H90" fill="none" stroke="#fff" stroke-width="20"/><path d="M0 0 45 30 0 60M45 30H90" fill="none" stroke="#007A4D" stroke-width="12"/><path d="M0 8 33 30 0 52Z" fill="#FFB612"/><path d="M0 13.5 25 30 0 46.5Z" fill="#000"/></symbol>
   <symbol id="arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="playi" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
@@ -285,7 +287,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
       </div>
       <div class="cta-stack">
         <a class="btn primary js-start" href="#contact">Get started <svg class="arr"><use href="#arr"/></svg></a>
-        <a class="btn ghost js-wa" href="https://wa.me/27832818511" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Questions? WhatsApp me</a>
+        <a class="btn ghost js-dm" href="https://ig.me/m/charles.visser8" target="_blank" rel="noopener"><svg><use href="#dm"/></svg>Questions? DM me on Instagram</a>
       </div>
       <p class="proof"><b>925K+</b> Instagram views in the last 90 days</p>
     </div>
@@ -401,7 +403,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
     <p class="sub">Tell me what you're building. I'll send through package prices and ideas for your brand.</p>
     <div class="cta-stack">
       <a class="btn primary js-start" href="#contact">Get started <svg class="arr"><use href="#arr"/></svg></a>
-      <a class="btn wa js-wa" href="https://wa.me/27832818511" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Questions? WhatsApp me</a>
+      <a class="btn ig js-dm" href="https://ig.me/m/charles.visser8" target="_blank" rel="noopener"><svg><use href="#dm"/></svg>Questions? DM me on Instagram</a>
     </div>
     <div class="details">
       <a class="pill-ig" href="https://www.instagram.com/charles.visser8/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@charles.visser8</a>
@@ -415,7 +417,8 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 
 <footer><span>© 2026 Charles Visser</span><span>South African UGC creator &amp; documentary storyteller</span></footer>
 
-<a class="fab js-wa" href="https://wa.me/27832818511" target="_blank" rel="noopener" aria-label="WhatsApp Charles"><svg><use href="#wa"/></svg></a>
+<a class="fab js-dm" href="https://ig.me/m/charles.visser8" target="_blank" rel="noopener" aria-label="Send Charles a DM on Instagram"><svg><use href="#dm"/></svg></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" aria-hidden="true">
   <div class="box">
@@ -458,7 +461,8 @@ const EMAIL='charl.collabs@gmail.com';
 const mail=(subject,body)=>'mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 let closePopSoon=()=>{};
 const START=mail('Ready to work together',"Hey Charles,\n\nWe're ready to work with you. Please send through your package prices.\n\nBrand:\nWebsite / Instagram:\n\nThanks,");
-const WA='https://wa.me/27832818511?text='+encodeURIComponent("Hi Charles, I have a question about working together.");
+/* Instagram links can't prefill a DM, so copy a starter message to paste */
+const DM_TEXT="Hey Charles, I'd like to work with you.";
 document.documentElement.classList.add('js');
 let acted=false;
 const gmail=(subject,body)=>'https://mail.google.com/mail/?view=cm&fs=1&to='+EMAIL+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
@@ -476,7 +480,10 @@ dCopy.addEventListener('click',()=>{const t='To: '+EMAIL+'\nSubject: '+subj+'\n\
 const START_SUB='Ready to work together';
 const START_BODY="Hey Charles,\n\nWe're ready to work with you. Please send through your package prices.\n\nBrand name: \nWebsite / Instagram: \n\nThanks,";
 document.querySelectorAll('.js-start').forEach(a=>{a.href=START;a.addEventListener('click',e=>{e.preventDefault();acted=true;closePopSoon();openDraft(START_SUB,START_BODY)})});
-document.querySelectorAll('.js-wa').forEach(a=>{a.href=WA;a.addEventListener('click',()=>{acted=true})});
+const toast=document.getElementById('toast');let toastT;
+const showToast=t=>{toast.textContent=t;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),4500)};
+document.querySelectorAll('.js-dm').forEach(a=>a.addEventListener('click',()=>{acted=true;
+  if(navigator.clipboard)navigator.clipboard.writeText(DM_TEXT).then(()=>showToast('Message copied. Paste it in the DM')).catch(()=>{})}));
 
 /* reveal on scroll + count-up */
 const fmt=(v,el)=>{const s=el.dataset.suffix,p=el.dataset.prefix||'';return p+(s==='K'?Math.round(v/1000)+'K':Math.round(v).toLocaleString('en-US'))};
